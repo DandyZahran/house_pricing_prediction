@@ -1,0 +1,107 @@
+project:
+  name: "house-price-prediction"
+  version: "1.0.0"
+  description: "End-to-end MLOps pipeline for Kaggle House Prices Advanced Regression Techniques"
+
+data:
+  raw_train_path: "data/raw/train.csv"
+  raw_test_path: "data/raw/test.csv"
+  target_column: "SalePrice"
+  id_column: "Id"
+  test_size: 0.2
+  random_state: 42
+  openml_data_id: 42165
+
+preprocessing:
+  log_transform_target: true
+  remove_training_outliers: true
+  outlier_grlivarea_threshold: 4000
+  outlier_saleprice_threshold: 300000
+  create_engineered_features: true
+  none_fill_categorical_cols:
+    - "Alley"
+    - "BsmtQual"
+    - "BsmtCond"
+    - "BsmtExposure"
+    - "BsmtFinType1"
+    - "BsmtFinType2"
+    - "FireplaceQu"
+    - "GarageType"
+    - "GarageFinish"
+    - "GarageQual"
+    - "GarageCond"
+    - "PoolQC"
+    - "Fence"
+    - "MiscFeature"
+    - "MasVnrType"
+  zero_fill_numeric_cols:
+    - "MasVnrArea"
+    - "BsmtFinSF1"
+    - "BsmtFinSF2"
+    - "BsmtUnfSF"
+    - "TotalBsmtSF"
+    - "BsmtFullBath"
+    - "BsmtHalfBath"
+    - "GarageYrBlt"
+    - "GarageCars"
+    - "GarageArea"
+
+models:
+  cv_folds: 5
+  default_model: "gradient_boosting"
+  candidates:
+    ridge:
+      alpha: 15.0
+      random_state: 42
+    random_forest:
+      n_estimators: 200
+      max_depth: 15
+      min_samples_split: 5
+      min_samples_leaf: 2
+      random_state: 42
+      n_jobs: -1
+    gradient_boosting:
+      n_estimators: 300
+      learning_rate: 0.05
+      max_depth: 4
+      subsample: 0.8
+      min_samples_split: 5
+      min_samples_leaf: 3
+      random_state: 42
+    xgboost:
+      n_estimators: 300
+      learning_rate: 0.05
+      max_depth: 4
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      random_state: 42
+      n_jobs: -1
+
+mlflow:
+  tracking_uri: "file:./mlruns"
+  experiment_name: "house-price-prediction"
+  registered_model_name: "house-price-regressor"
+  log_model_artifact: true
+
+artifacts:
+  model_dir: "artifacts"
+  model_filename: "best_model.joblib"
+  metadata_filename: "model_metadata.json"
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  app_log_file: "app.jsonl"
+  training_log_file: "training.jsonl"
+  json_format: true
+  system_metrics_interval_sec: 30
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  title: "House Price Prediction MLOps API"
+  version: "1.0.0"
+  max_batch_size: 500
+  model_source: "local"
