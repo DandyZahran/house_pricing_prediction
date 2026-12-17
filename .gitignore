@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MLflow local tracking store
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Runtime logs & generated artifacts
+logs/*.jsonl
+logs/*.log
+artifacts/*.joblib
+artifacts/model_metadata.json
+
+# Raw datasets (uncomment if you prefer keeping Kaggle CSV out of Git)
+data/raw/*.csv
+
+# Notebooks & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
