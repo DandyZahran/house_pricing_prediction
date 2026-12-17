@@ -1,0 +1,3 @@
+# Ensure Linux shell scripts always retain LF line endings for Docker & Codespaces
+*.sh text eol=lf
+Dockerfile text eol=lf

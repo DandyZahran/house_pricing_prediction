@@ -370,9 +370,11 @@ UI_HTML = """<!DOCTYPE html>
         </div>
         <div class="nav-links">
           <a href="/docs" target="_blank">Swagger Docs</a>
+          <a href="/health" target="_blank">Health</a>
           <a href="/metrics" target="_blank">Metrics</a>
-          <a href="http://localhost:5000" target="_blank">MLflow UI</a>
-          <a href="http://localhost:3000" target="_blank">Grafana</a>
+          <a id="mlflowLink" href="http://localhost:5000" target="_blank">MLflow UI</a>
+          <a id="prometheusLink" href="http://localhost:9090" target="_blank">Prometheus</a>
+          <a id="grafanaLink" href="http://localhost:3000" target="_blank">Grafana</a>
         </div>
       </div>
     </header>
@@ -776,6 +778,26 @@ UI_HTML = """<!DOCTYPE html>
       }
     });
 
+    function buildSiblingServiceUrl(port, path = "") {
+      const { protocol, hostname } = window.location;
+      // GitHub Codespaces forwarded port pattern: <codespace-name>-<port>.app.github.dev
+      if (hostname.endsWith(".app.github.dev") || hostname.endsWith(".githubpreview.dev")) {
+        const updatedHost = hostname.replace(/-\d+(\.(?:app\.github|githubpreview)\.dev)$/, `-${port}$1`);
+        return `${protocol}//${updatedHost}${path}`;
+      }
+      return `${protocol}//${hostname}:${port}${path}`;
+    }
+
+    function initServiceLinks() {
+      const mlflowEl = document.getElementById("mlflowLink");
+      const promEl = document.getElementById("prometheusLink");
+      const grafanaEl = document.getElementById("grafanaLink");
+      if (mlflowEl) mlflowEl.href = buildSiblingServiceUrl(5000);
+      if (promEl) promEl.href = buildSiblingServiceUrl(9090);
+      if (grafanaEl) grafanaEl.href = buildSiblingServiceUrl(3000);
+    }
+
+    initServiceLinks();
     loadServiceStatus();
   </script>
 </body>

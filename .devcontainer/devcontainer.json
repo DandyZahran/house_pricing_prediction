@@ -1,0 +1,45 @@
+{
+  "name": "House Price Prediction MLOps",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": true,
+      "dockerDashComposeVersion": "v2"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "4gb",
+    "storage": "16gb"
+  },
+  "forwardPorts": [8000, 5000, 9090, 3000],
+  "portsAttributes": {
+    "8000": {
+      "label": "FastAPI Web UI (/ui) & Swagger (/docs)",
+      "onAutoForward": "notify"
+    },
+    "5000": {
+      "label": "MLflow Tracking UI",
+      "onAutoForward": "silent"
+    },
+    "9090": {
+      "label": "Prometheus UI",
+      "onAutoForward": "silent"
+    },
+    "3000": {
+      "label": "Grafana Monitoring Dashboard (Read-Only Viewer)",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-azuretools.vscode-docker",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}
